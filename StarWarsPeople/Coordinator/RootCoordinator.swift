@@ -9,5 +9,5 @@ enum RootState {
 
 @MainActor
 @Observable final class RootCoordinator {
-	var state: RootState = .main
+	var state: RootState = .idle
 }

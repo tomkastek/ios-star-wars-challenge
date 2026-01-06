@@ -1,26 +1,23 @@
 import SwiftUI
 import SwiftData
 
-enum AppState {
-	case loading
-	case failed(Error)
-	case loaded
-}
-
 struct StarWarsContainerView: View {
-	@State private var coordinator = RootCoordinator()
+	@Environment(RootCoordinator.self) private var coordinator
+	let interactor: RootInteractor
 	
 	var body: some View {
 		Group {
 			switch coordinator.state {
 			case .idle, .loading:
-				ProgressView()
+				ProgressView("R2D2 is fetching data")
 			case .main:
 				Text("Hello, World!")
 			case .failed(let error):
-				Text("Failed with error: \(error.localizedDescription)")
+				Text("Error: \(error.localizedDescription)")
 			}
 		}
-		.environment(coordinator)
+		.task {
+			await interactor.initialLoad()
+		}
 	}
 }
