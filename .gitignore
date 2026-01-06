@@ -1,0 +1,18 @@
+# Xcode User Data (WICHTIG!)
+xcuserdata/
+*.xcuserstate
+*.viewstate
+*.breakableReference
+
+# Build Data
+.DS_Store
+*/build/
+*.derivedData
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# SwiftData / Generated
+DerivedData/
