@@ -29,7 +29,7 @@ enum MainTabbarPage: String, CaseIterable {
 		case .characters:
 			PeopleListView(interactor: peopleInteractor)
 		case .favorites:
-			Text("Favorite Characters")
+			FavoritesListView(interactor: peopleInteractor)
 		}
 	}
 }
