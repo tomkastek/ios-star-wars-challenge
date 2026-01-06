@@ -3,9 +3,16 @@ import SwiftData
 
 struct StarWarsContainerView: View {
 	@Environment(RootCoordinator.self) private var coordinator
-	let interactor: RootInteractor
+	let rootInteractor: RootInteractor
+	let peopleInteractor: PeopleInteractor
 	
-	@State private var tabbarCoordinator = MainTabbarCoordinator()
+	@State private var tabbarCoordinator: MainTabbarCoordinator
+	
+	init(rootInteractor: RootInteractor, peopleInteractor: PeopleInteractor) {
+		self.rootInteractor = rootInteractor
+		self.peopleInteractor = peopleInteractor
+		_tabbarCoordinator = State(initialValue: MainTabbarCoordinator(peopleInteractor: peopleInteractor))
+	}
 	
 	var body: some View {
 		Group {
@@ -20,7 +27,7 @@ struct StarWarsContainerView: View {
 			}
 		}
 		.task {
-			await interactor.initialLoad()
+			await rootInteractor.initialLoad()
 		}
 	}
 }

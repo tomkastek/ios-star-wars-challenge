@@ -17,11 +17,17 @@ enum MainTabbarPage: String, CaseIterable {
 @Observable final class MainTabbarCoordinator {
 	var selectedTab: MainTabbarPage = .characters
 	
+	private let peopleInteractor: PeopleInteractor
+	
+	init(peopleInteractor: PeopleInteractor) {
+		self.peopleInteractor = peopleInteractor
+	}
+	
 	@ViewBuilder
 	func buildView(for page: MainTabbarPage) -> some View {
 		switch page {
 		case .characters:
-			Text("Characters List")
+			PeopleListView(interactor: peopleInteractor)
 		case .favorites:
 			Text("Favorite Characters")
 		}

@@ -5,6 +5,7 @@ import SwiftData
 struct StarWarsPeopleApp: App {
 	let container: ModelContainer
 	let rootInteractor: RootInteractor
+	let peopleInteractor: PeopleInteractor
 	let rootCoordinator: RootCoordinator
 	
 	init() {
@@ -15,15 +16,20 @@ struct StarWarsPeopleApp: App {
 		}
 		
 		let coordinator = RootCoordinator()
-		let repo = PeopleRepositoryImpl(modelContext: container.mainContext)
+		let peopleRepository = PeopleRepositoryImpl(modelContext: container.mainContext)
 		
-		self.rootInteractor = RootInteractorImpl(repository: repo, coordinator: coordinator)
+		self.rootInteractor = RootInteractorImpl(repository: peopleRepository, coordinator: coordinator)
 		self.rootCoordinator = coordinator
+		
+		self.peopleInteractor = PeopleInteractorImpl(repository: peopleRepository)
 	}
 	
 	var body: some Scene {
 		WindowGroup {
-			StarWarsContainerView(interactor: rootInteractor)
+			StarWarsContainerView(
+				rootInteractor: rootInteractor,
+				peopleInteractor: peopleInteractor
+			)
 				.environment(rootCoordinator)
 				.modelContainer(container)
 		}
