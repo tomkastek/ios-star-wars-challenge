@@ -3,35 +3,29 @@ import SwiftData
 
 @main
 struct StarWarsPeopleApp: App {
-	let container: ModelContainer
-	let rootInteractor: RootInteractor
-	let peopleInteractor: PeopleInteractor
-	let rootCoordinator: RootCoordinator
+	private let dependencyManager = DependencyManager()
+	private let interactorManager: InteractorManager
+	private let coordinatorManager: CoordinatorManager
 	
 	init() {
-		do {
-			container = try ModelContainer(for: Person.self)
-		} catch {
-			fatalError("Failed to create ModelContainer")
-		}
+		let rootCoordinator = RootCoordinator()
 		
-		let coordinator = RootCoordinator()
-		let peopleRepository = PeopleRepositoryImpl(modelContext: container.mainContext)
+		self.interactorManager = InteractorManager(
+			dependencyManager: dependencyManager,
+			rootCoordinator: rootCoordinator
+		)
 		
-		self.rootInteractor = RootInteractorImpl(repository: peopleRepository, coordinator: coordinator)
-		self.rootCoordinator = coordinator
-		
-		self.peopleInteractor = PeopleInteractorImpl(repository: peopleRepository)
+		self.coordinatorManager = CoordinatorManager(
+			rootCoordinator: rootCoordinator,
+			peopleInteractor: interactorManager.peopleInteractor
+		)
 	}
 	
 	var body: some Scene {
 		WindowGroup {
-			StarWarsContainerView(
-				rootInteractor: rootInteractor,
-				peopleInteractor: peopleInteractor
-			)
-				.environment(rootCoordinator)
-				.modelContainer(container)
+			StarWarsContainerView(rootInteractor: interactorManager.rootInteractor)
+				.environment(coordinatorManager)
+				.modelContainer(dependencyManager.container)
 		}
 	}
 }
