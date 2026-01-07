@@ -24,12 +24,24 @@ enum MainTabbarPage: String, CaseIterable {
 	}
 	
 	@ViewBuilder
-	func buildView(for page: MainTabbarPage) -> some View {
+	func buildView(
+		for page: MainTabbarPage,
+		allCharactersCoordinator: PeopleCoordinator,
+		favoritesCoordinator: PeopleCoordinator
+	) -> some View {
 		switch page {
 		case .characters:
-			PeopleListView(interactor: peopleInteractor)
+			PeopleListContainerView(
+				coordinator: allCharactersCoordinator,
+				interactor: peopleInteractor,
+				startPage: .all
+			)
 		case .favorites:
-			FavoritesListView(interactor: peopleInteractor)
+			PeopleListContainerView(
+				coordinator: favoritesCoordinator,
+				interactor: peopleInteractor,
+				startPage: .favorites
+			)
 		}
 	}
 }

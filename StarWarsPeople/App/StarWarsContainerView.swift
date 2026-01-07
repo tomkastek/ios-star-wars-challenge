@@ -12,7 +12,6 @@ struct StarWarsContainerView: View {
 				ProgressView("R2D2 is fetching data")
 			case .main:
 				SWTabbarView()
-					.environment(coordinatorManager.tabbar)
 			case .failed(let error):
 				Text("Error: \(error.localizedDescription)")
 			}

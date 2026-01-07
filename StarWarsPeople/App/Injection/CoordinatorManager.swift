@@ -9,6 +9,9 @@ import Observation
 	let root: RootCoordinator
 	let tabbar: MainTabbarCoordinator
 	
+	let allCharactersCoordinator: PeopleCoordinator = PeopleCoordinator()
+	let favoriteCharactersCoordinator: PeopleCoordinator = PeopleCoordinator()
+	
 	init(rootCoordinator: RootCoordinator, peopleInteractor: PeopleInteractor) {
 		self.root = rootCoordinator
 		self.tabbar = MainTabbarCoordinator(peopleInteractor: peopleInteractor)

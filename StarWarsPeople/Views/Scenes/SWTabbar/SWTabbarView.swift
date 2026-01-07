@@ -1,16 +1,22 @@
 import SwiftUI
 
 struct SWTabbarView: View {
-	@Environment(MainTabbarCoordinator.self) private var coordinator
+	@Environment(CoordinatorManager.self) private var coordinatorManager
 	
 	var body: some View {
-		TabView(selection: Bindable(coordinator).selectedTab) {
+		@Bindable var tabbar = coordinatorManager.tabbar
+		
+		TabView(selection: $tabbar.selectedTab) {
 			ForEach(MainTabbarPage.allCases, id: \.self) { page in
-				coordinator.buildView(for: page)
-					.tabItem {
-						Label(page.rawValue, systemImage: page.icon)
-					}
-					.tag(page)
+				coordinatorManager.tabbar.buildView(
+					for: page,
+					allCharactersCoordinator: coordinatorManager.allCharactersCoordinator,
+					favoritesCoordinator: coordinatorManager.favoriteCharactersCoordinator
+				)
+				.tabItem {
+					Label(page.rawValue, systemImage: page.icon)
+				}
+				.tag(page)
 			}
 		}
 	}

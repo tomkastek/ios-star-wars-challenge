@@ -3,14 +3,20 @@ import SwiftUI
 struct PeopleListContent: View {
 	let people: [Person]
 	let interactor: PeopleInteractor
+	let coordinator: PeopleCoordinator
 	let emptyMessage: String
 	let actionMessage: String
 	
 	var body: some View {
 		List(people) { person in
-			PeopleRowView(person: person, onFavoriteToggle: {
-				interactor.toggleFavorite(person: person)
-			})
+			Button {
+				coordinator.showDetail(for: person)
+			} label: {
+				PeopleRowView(person: person, onFavoriteToggle: {
+					interactor.toggleFavorite(person: person)
+				})
+			}
+			.buttonStyle(.plain)
 		}
 		.refreshable {
 			await interactor.refreshData()
